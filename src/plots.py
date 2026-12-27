@@ -1,4 +1,5 @@
 import matplotlib.pyplot as plt
+import numpy as np
 
 
 def plot_mag(frqs, X):
@@ -14,6 +15,19 @@ def plot_log(frqs, X):
     plt.xlabel("Frequency [Hz]")
     plt.ylabel("Magnitude [dB]")
     plt.plot(frqs, X)
+    return
+
+def plot_ceps(X_ceps, Fs):
+    time_axis = np.arange(len(X_ceps)) / Fs
+
+    plt.plot(time_axis * 1000, X_ceps) # osa x v milisekundách
+    plt.axvspan(3, 9, color='green', alpha=0.15, label='Monk voice range (3-9 ms = A2-E4)')
+    plt.xlabel("Quefrency [ms]")
+    plt.ylabel("Amplitude [-]")
+    plt.xlim(0, 17)
+    plt.ylim(-1, 1)
+    plt.legend()
+    plt.show()
     return
 
 
