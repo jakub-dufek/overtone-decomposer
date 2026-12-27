@@ -9,6 +9,14 @@ def plot_mag(frqs, X):
     return
 
 
+def plot_log(frqs, X):
+    plt.xlim(0, 4000)
+    plt.xlabel("Frequency [Hz]")
+    plt.ylabel("Magnitude [dB]")
+    plt.plot(frqs, X)
+    return
+
+
 def plot_before_after(x, x_clean, Fs):
       # Spectrograms (original vs sanitized)
     chunk_size = int(0.1*Fs)
